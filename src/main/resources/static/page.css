@@ -1,0 +1,32 @@
+:root { --bg:#0a0f1e; --panel:#151d33; --line:#2a3557; --ink:#eef2ff; --mut:#a5b0cf; --sand:#ffb547; --teal:#2dd4bf; }
+* { box-sizing: border-box; }
+body { margin: 0; background: radial-gradient(900px 500px at 80% -10%, #1c2547, var(--bg) 60%), var(--bg); color: var(--ink);
+  font-family: "Rubik", "Heebo", "Segoe UI", Arial, sans-serif; font-size: 18px; line-height: 1.6; min-height: 100vh; }
+main { max-width: 720px; margin: 0 auto; padding: 28px 20px 40px; }
+.badge { display: inline-block; background: #2a2210; color: var(--sand); border: 1px solid var(--sand); border-radius: 999px; padding: 4px 14px; font-size: 14px; font-weight: 600; }
+.title, h1 { font-size: 30px; line-height: 1.25; margin: 14px 0 10px; }
+h2 { font-size: 22px; margin: 26px 0 8px; color: var(--sand); }
+p, li { color: var(--mut); } strong, b { color: var(--ink); }
+table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 16px; background: var(--panel); border-radius: 12px; overflow: hidden; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: right; }
+th { color: var(--sand); background: #1b2541; }
+a { color: var(--teal); }
+footer { margin-top: 36px; color: #6b7699; font-size: 14px; border-top: 1px solid var(--line); padding-top: 12px; }
+form { display: flex; flex-direction: column; gap: 16px; margin-top: 18px; }
+label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; }
+label span { color: #6b7699; font-weight: 400; font-size: 14px; }
+input, textarea { font: inherit; color: var(--ink); background: #0d1428; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+input:focus, textarea:focus { outline: none; border-color: var(--sand); }
+button { font: inherit; font-weight: 700; font-size: 20px; color: #1a1205; background: var(--sand); border: 0; border-radius: 14px; padding: 14px; cursor: pointer; }
+button:disabled { opacity: .5; }
+#msg { min-height: 1.6em; color: var(--ink); margin: 0; }
+
+/* full-screen "received" card on the join page */
+#done { position: fixed; inset: 0; z-index: 10; display: none; align-items: center; justify-content: center; padding: 24px; background: rgba(6,9,18,.94); }
+#done.show { display: flex; }
+#done .card { text-align: center; background: var(--panel); border: 2px solid #4ade80; border-radius: 22px; padding: 30px 26px; max-width: 420px; width: 100%; }
+#done .big { font-size: 72px; line-height: 1; }
+#done h1 { margin: 14px 0 6px; font-size: 32px; }
+#done p { margin: 0 0 22px; }
+#done button { width: 100%; }
+#msg { font-size: 18px; font-weight: 600; }

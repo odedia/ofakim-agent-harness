@@ -1,0 +1,78 @@
+/* ===== Explainer "videos": animated scenes that play inside a slide ===== */
+.vid { position: relative; flex: 1 1 auto; min-height: 0; border-radius: 22px; overflow: hidden; cursor: pointer;
+  background: radial-gradient(900px 500px at 50% 35%, #18224a 0%, #0b1022 70%); border: 1px solid var(--line); }
+.vid .cap { position: absolute; left: 50%; bottom: 74px; transform: translateX(-50%); width: 86%; text-align: center;
+  font-size: 32px; font-weight: 600; line-height: 1.4; color: var(--ink); text-shadow: 0 2px 12px rgba(0,0,0,.8); transition: opacity .35s; }
+.vid .cap.fade { opacity: 0; }
+.vid .cap b { color: var(--sand); }
+/* progress bar (not ".bar": that name belongs to the token game) — fills right to left, like the text */
+.vid .vprog { position: absolute; left: 0; right: 0; bottom: 0; height: 8px; background: rgba(255,255,255,.08); direction: rtl; z-index: 6; }
+.vid .vprog i { display: block; height: 100%; width: 0; background: linear-gradient(270deg, var(--sand), var(--sun)); }
+.vid.ended .vprog i { background: var(--ok); }
+.vid .clock { font-family: var(--mono); font-size: 16px; color: var(--mut); align-self: center; padding: 0 8px; direction: ltr; }
+.vid .ended-badge { position: absolute; top: 16px; left: 22px; z-index: 6; font-size: 20px; font-weight: 700; color: #062b12; background: var(--ok);
+  border-radius: 999px; padding: 6px 16px; opacity: 0; transform: translateY(-6px); transition: all .4s; pointer-events: none; }
+.vid .ended-badge span { font-weight: 500; }
+.vid.ended .ended-badge { opacity: 1; transform: none; }
+.vid .ctl { position: absolute; bottom: 18px; left: 22px; display: flex; gap: 8px; z-index: 5; }
+.vid .ctl button { font: inherit; font-size: 16px; color: var(--mut); background: rgba(21,29,51,.85); border: 1px solid var(--line); border-radius: 10px; padding: 6px 12px; cursor: pointer; }
+.vid .ctl button:hover { color: var(--ink); border-color: var(--sand); }
+.vid .paused { position: absolute; inset: 0; display: none; place-items: center; font-size: 90px; color: rgba(255,255,255,.75); background: rgba(5,8,18,.35); z-index: 4; }
+.vid.is-paused .paused { display: grid; }
+.vid .scene { position: absolute; inset: 0; }
+.vid .fx { transition: all .7s cubic-bezier(.2,.7,.3,1); }
+.vid .hidden { opacity: 0 !important; }
+
+/* --- LLM explainer --- */
+#v-llm .sentence { position: absolute; top: 50px; left: 50%; transform: translateX(-50%); font-size: 58px; font-weight: 700; white-space: nowrap; }
+#v-llm .sentence .new { color: var(--sand); }
+#v-llm .sentence .caret { display: inline-block; width: 4px; height: 56px; background: var(--sand); vertical-align: -8px; margin-inline-start: 6px; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+#v-llm .tokens { position: absolute; top: 170px; left: 50%; transform: translateX(-50%); display: flex; gap: 14px; direction: rtl; }
+#v-llm .tok { display: flex; flex-direction: column; align-items: center; gap: 10px; opacity: 0; transform: translateY(-30px) scale(.8); transition: all .55s cubic-bezier(.2,.8,.3,1.2); }
+#v-llm .tok.in { opacity: 1; transform: none; }
+#v-llm .tok .t { font-size: 34px; font-weight: 700; padding: 8px 16px; border-radius: 12px; background: #263369; border: 2px solid #4a5aa8; white-space: pre; }
+#v-llm .tok:nth-child(odd) .t { background: #3a2a5c; border-color: #7a5ab8; }
+#v-llm .tok .n { font-family: var(--mono); font-size: 24px; color: var(--teal); opacity: 0; transform: translateY(-10px); transition: all .5s; }
+#v-llm .tok.num .n { opacity: 1; transform: none; }
+#v-llm .tokens.sink .tok { transform: translateY(150px) scale(.35); opacity: 0; transition: all .8s cubic-bezier(.5,0,.8,.4); }
+#v-llm .net { position: absolute; top: 200px; left: 50%; transform: translateX(-50%) scale(.9); width: 760px; height: 340px; opacity: 0; transition: all .35s; }
+#v-llm .net.in { opacity: 1; transform: translateX(-50%) scale(1); }
+#v-llm .net line { stroke: #34417a; stroke-width: 1.4; }
+#v-llm .net circle { fill: #1b2550; stroke: #5b6cc0; stroke-width: 2; transition: fill .25s, stroke .25s; }
+#v-llm .net .on line { stroke: var(--sand); stroke-opacity: .9; }
+#v-llm .net .on circle { fill: var(--sand); stroke: #fff3d6; }
+#v-llm .net .label { fill: var(--mut); font-size: 20px; font-family: var(--font); }
+#v-llm .probs { position: absolute; top: 225px; left: 50%; transform: translateX(-50%); width: 760px; display: flex; flex-direction: column; gap: 16px; opacity: 0; transition: opacity .5s; }
+#v-llm .probs.in { opacity: 1; }
+#v-llm .prow { display: grid; grid-template-columns: 170px 1fr 90px; gap: 16px; align-items: center; font-size: 30px; transition: all .4s; }
+#v-llm .prow .w { font-weight: 700; text-align: center; background: #1b2541; border-radius: 10px; padding: 4px 0; white-space: pre; }
+#v-llm .prow .tr { height: 34px; background: #18203a; border-radius: 10px; overflow: hidden; }
+#v-llm .prow .fill { height: 100%; width: 0; background: linear-gradient(270deg, var(--sand), var(--sun)); border-radius: 10px; transition: width .8s cubic-bezier(.2,.7,.3,1); }
+#v-llm .prow .pc { font-family: var(--mono); color: var(--mut); font-size: 24px; direction: ltr; text-align: left; }
+#v-llm .prow.win .w { background: var(--sand); color: #1a1205; box-shadow: 0 0 0 6px rgba(255,181,71,.25); }
+#v-llm .prow.lose { opacity: .35; }
+#v-llm .flyer { position: absolute; font-size: 34px; font-weight: 700; color: #1a1205; background: var(--sand); border-radius: 10px; padding: 4px 14px; opacity: 0; white-space: pre;
+  transition: all .9s cubic-bezier(.5,0,.3,1); z-index: 3; }
+#v-llm .loopbadge { position: absolute; top: 160px; right: 90px; font-size: 26px; font-weight: 700; color: var(--teal); opacity: 0; transition: opacity .4s; }
+#v-llm .loopbadge.in { opacity: 1; }
+#v-llm .final { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; opacity: 0; transition: opacity .8s; background: rgba(8,12,26,.92); }
+#v-llm .final.in { opacity: 1; }
+#v-llm .final h2 { font-size: 64px; }
+#v-llm .final p { font-size: 32px; color: var(--mut); margin-top: 18px; }
+#v-llm .final .chips { justify-content: center; margin-top: 30px; gap: 14px; }
+#v-llm .final .chip { font-size: 24px; padding: 8px 18px; }
+
+.slide > .vid { flex: 1 1 auto; min-height: 0; }
+
+/* step mode */
+.vid .ctl { align-items: center; }
+.vid .ctl .mode { font-size: 14px; }
+.vid .steps { display: flex; gap: 6px; padding: 0 6px; direction: rtl; }
+.vid .steps i { width: 11px; height: 11px; border-radius: 50%; background: rgba(255,255,255,.18); display: block; }
+.vid .steps i.done { background: var(--mut); }
+.vid .steps i.now { background: var(--sand); box-shadow: 0 0 0 3px rgba(255,181,71,.3); }
+.vid .next-hint { position: absolute; bottom: 20px; right: 26px; z-index: 6; font-size: 18px; font-weight: 700; color: var(--sand);
+  opacity: 0; transition: opacity .3s; pointer-events: none; }
+.vid.held .next-hint { opacity: 1; animation: nudge 1.4s ease-in-out infinite; }
+@keyframes nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-8px); } }

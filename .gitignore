@@ -1,0 +1,18 @@
+# build output
+target/
+logs/
+.DS_Store
+
+# runtime state and secrets: passwords, keys, the Telegram bot token, audience submissions, embeddings cache
+workspace/data/
+.env
+*.env
+
+# this Mac only (personal service, hostnames, tunnel)
+service.sh
+codex-prompt.md
+
+# screenshots that show personal chats or data (the deck shows a placeholder instead)
+src/main/resources/static/img/harness-claude-desktop.png
+src/main/resources/static/img/harness-grok.png
+PRESENTER-NOTES.md

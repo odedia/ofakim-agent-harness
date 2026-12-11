@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מיטאפ אופקים · מה תרצו לשמוע?</title>
+<link rel="stylesheet" href="/page.css">
+</head>
+<body>
+<main>
+  <div class="badge">🤖 הסוכן יקרא את זה בשידור חי</div>
+  <h1 class="title">על מה תרצו לשמוע במיטאפ הבא?</h1>
+  <form id="f">
+    <label>נושא שמעניין אתכם <span>(חובה, או שאלה למטה)</span>
+      <input name="topic" maxlength="200" placeholder="למשל: AI לעסקים קטנים"></label>
+    <label>שאלה למרצה <span>(לא חובה)</span>
+      <textarea name="question" maxlength="300" rows="3" placeholder="מה רציתם לשאול?"></textarea></label>
+    <label>שם פרטי <span>(לא חובה)</span>
+      <input name="name" maxlength="40" placeholder="איך לקרוא לכם?"></label>
+    <button>שליחה 🚀</button>
+    <p id="msg" role="status"></p>
+  </form>
+  <footer>מה שתשלחו יוצג למרצה ולסוכן. בלי מידע אישי, בבקשה 🙏</footer>
+</main>
+<div id="done"><div class="card">
+  <div class="big">✅</div>
+  <h1>התקבל, תודה!</h1>
+  <p>הסוכן יקרא את זה בהמשך ההרצאה 🤖</p>
+  <button id="again" type="button">שליחה נוספת</button>
+</div></div>
+<script>
+const f = document.getElementById('f'), msg = document.getElementById('msg'), btn = f.querySelector('button');
+const done = document.getElementById('done');
+// feedback that can't hide behind the phone's browser toolbar: the button itself, and a full-screen card
+f.onsubmit = async (e) => {
+  e.preventDefault();
+  const body = Object.fromEntries(new FormData(f));
+  if (!body.topic.trim() && !body.question.trim()) { msg.textContent = 'כתבו נושא או שאלה 🙂'; f.topic.focus(); return; }
+  btn.disabled = true; btn.textContent = 'שולח…';
+  const ctl = new AbortController(); const timer = setTimeout(() => ctl.abort(), 10000);
+  try {
+    const r = await fetch('/api/public/submit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: ctl.signal });
+    const j = await r.json().catch(() => ({}));
+    if (r.ok) {
+      f.topic.value = ''; f.question.value = ''; msg.textContent = '';
+      done.classList.add('show'); window.scrollTo(0, 0);
+    } else {
+      msg.textContent = '⚠️ ' + (j.error || 'משהו השתבש, נסו שוב');
+    }
+  } catch { msg.textContent = '⚠️ אין חיבור, נסו שוב'; }
+  finally { clearTimeout(timer); btn.disabled = false; btn.textContent = 'שליחה 🚀'; }
+};
+document.getElementById('again').onclick = () => { done.classList.remove('show'); f.topic.focus(); };
+</script>
+</body>
+</html>
