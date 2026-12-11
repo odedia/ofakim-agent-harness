@@ -1,20 +1,22 @@
-# איך זה עובד באמת? בונים סוכן AI מאפס
+# How does it actually work? Building an AI agent from scratch
 
-מצגת עם הדגמות חיות מתוך ההרצאה במיטאפ אופקים. בכל שקף מוסיפים לסוכן אבן בניין אחת, ופאנל "מתחת למכסה" מראה בדיוק מה קורה בפנים: חלון ההקשר, כל סיבוב בלולאת הסוכן, ה-JSON שנשלח למודל, והתעבורה הגולמית של MCP.
+**English** | [עברית](README.he.md)
 
-אבני הבניין, לפי הסדר: LLM ← Reasoning ← זיכרון שיחה ← זיכרון ארוך ← Tools ← לולאת הסוכן ← MCP ← RAG ← AGENTS.md ← Skills ← Skills שמגיעים משרת MCP ← אדם בלולאה. בגמר הסוכן מתכנן את המיטאפ הבא לפי מה שהקהל שלח מהטלפון, ומפרסם עמוד.
+A slide deck with live demos from a talk at the Ofakim meetup. Each slide adds one building block to the agent, and an "under the hood" panel shows exactly what happens inside: the context window, every turn of the agent loop, the JSON sent to the model, and the raw MCP traffic.
 
-כתוב ב-Java עם Spring Boot ו-Spring AI, מול OpenAI. המצגת עצמה היא HTML, CSS ו-JavaScript רגילים, בלי build.
+The building blocks, in order: LLM → Reasoning → session memory → long-term memory → Tools → the agent loop → MCP → RAG → AGENTS.md → Skills → Skills served by an MCP server → human in the loop. In the finale, the agent plans the next meetup from topics the audience sent from their phones, and publishes a page.
 
-## מה צריך
+Written in Java with Spring Boot and Spring AI, against OpenAI. The deck itself is plain HTML, CSS and JavaScript, with no build step. The slides are in Hebrew (right-to-left).
 
-- **JDK 21 ומעלה.** במק: `brew install openjdk`. ב-Windows וב-Linux: כל הפצה של JDK 21+.
-- **מפתח API של OpenAI** ([platform.openai.com](https://platform.openai.com/api-keys)). ריצה מלאה של הגמר עולה בערך 25 אלף טוקנים, כלומר סנטים בודדים.
+## What you need
+
+- **JDK 21 or newer.** On a Mac: `brew install openjdk`. On Windows and Linux: any JDK 21+ distribution.
+- **An OpenAI API key** ([platform.openai.com](https://platform.openai.com/api-keys)). A full run of the finale uses about 25 thousand tokens, which is a few cents.
 - **git.**
 
-לא צריך להתקין Maven: הפרויקט מגיע עם `mvnw`, שמוריד אותו לבד.
+You don't need to install Maven: the project ships with `mvnw`, which downloads it for you.
 
-## הרצה
+## Running it
 
 ```bash
 git clone https://github.com/odedia/ofakim-agent-harness.git
@@ -23,104 +25,106 @@ export OPENAI_API_KEY=sk-...
 ./run.sh
 ```
 
-ב-Windows (PowerShell):
+On Windows (PowerShell):
 
 ```powershell
 $env:OPENAI_API_KEY = "sk-..."
 .\mvnw.cmd spring-boot:run
 ```
 
-ההרצה הראשונה לוקחת דקה או שתיים (הורדת תלויות). כשמופיע `Started App`, פותחים בדפדפן:
+The first run takes a minute or two (downloading dependencies). When you see `Started App`, open:
 
 **http://localhost:8090**
 
-על המחשב שלכם לא צריך סיסמה. בהרצה הראשונה של שקף ה-RAG, המסמכים עוברים embedding פעם אחת ונשמרים ב-cache.
+No password is needed on your own machine. The first time you run the RAG slide, the documents are embedded once and cached.
 
-## איך משתמשים
+## How to use it
 
-| מקש | פעולה |
+| Key | Action |
 |---|---|
-| ← / PageDown / רווח | השקף הבא (שלט מצגות עובד גם כשמקלידים) |
-| → / PageUp | השקף הקודם |
-| N | הערות המרצה: מה להגיד ומה לעשות בכל שקף |
-| A | פאנל ניהול: חיבור MCP, הגשות לדוגמה, איפוס |
-| F | מסך מלא |
+| ← / PageDown / Space | Next slide (presentation clickers work even while typing) |
+| → / PageUp | Previous slide |
+| N | Speaker notes: what to say and do on each slide |
+| A | Admin panel: MCP connection, sample submissions, reset |
+| F | Full screen |
 
-- **סרטוני ההסבר** (🎬) מתקדמים צעד אחרי צעד: כל לחיצה מתקדמת חלק אחד, PageUp חוזר אחורה. הכפתור ⏯ מעביר לניגון רציף.
-- **בשקפי ההדגמה** יש למעלה "צ'יפים" שמדליקים ומכבים אבני בניין (זיכרון, Tools, MCP, RAG…). בצד יש לשוניות: חלון ההקשר, הלולאה, מה נשלח למודל, ו-MCP על החוט.
-- **לגמר צריך הגשות.** פתחו את http://localhost:8090/join ושלחו כמה נושאים, או לחצו A ← "הגשות לדוגמה".
-- **איפוס:** A ← "איפוס" מנקה זיכרון, שיחות ועמודים שפורסמו.
+The arrow keys follow the right-to-left layout: ← moves forward.
 
-## לשתף עם טלפונים (לא חובה)
+- **Explainer videos** (🎬) advance step by step: each click moves one part forward, and PageUp goes back. The ⏯ button switches to continuous playback.
+- **Demo slides** have "chips" at the top that turn building blocks on and off (memory, Tools, MCP, RAG…). The side panel has tabs: the context window, the loop, what was sent to the model, and MCP on the wire.
+- **The finale needs submissions.** Open http://localhost:8090/join and send a few topics, or press A → "sample submissions" (הגשות לדוגמה).
+- **Reset:** A → "reset" (איפוס) clears memory, conversations and published pages.
 
-כדי שאנשים אחרים יסרקו QR ויגישו מהטלפון, צריך כתובת ציבורית. הדרך הכי מהירה היא Cloudflare quick tunnel, בחינם ובלי חשבון:
+## Sharing with phones (optional)
+
+For other people to scan a QR code and submit from their phones, you need a public address. The quickest way is a Cloudflare quick tunnel, free and with no account:
 
 ```bash
-brew install cloudflared      # או מ-https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/
+brew install cloudflared      # or from https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/
 export DEMO_USER=presenter
-export DEMO_PASSWORD='סיסמה-טובה'
-./run.sh                      # בטרמינל אחד
-./tunnel.sh                   # בטרמינל שני: מדפיס כתובת https://xxxx.trycloudflare.com
+export DEMO_PASSWORD='a-good-password'
+./run.sh                      # in one terminal
+./tunnel.sh                   # in a second terminal: prints an https://xxxx.trycloudflare.com address
 ```
 
-דרך הכתובת הציבורית המצגת דורשת שם משתמש וסיסמה, כי כל קריאה למודל עולה כסף על המפתח שלכם. בלי סיסמה, ה-QR יפנה רק למה שפתוח לכולם: `/join` (טופס ההגשה) ו-`/p/...` (עמודים שהסוכן פרסם). אם לא הגדרתם `DEMO_PASSWORD`, הסיסמה היא המפתח שהאפליקציה מדפיסה בעלייה.
+Through the public address, the deck asks for a username and password, because every model call costs money on your key. Without a password, the QR code only leads to what is open to everyone: `/join` (the submission form) and `/p/...` (pages the agent published). If you don't set `DEMO_PASSWORD`, the password is the key the app prints at startup.
 
-## טלגרם (לא חובה)
+## Telegram (optional)
 
-בגמר הסוכן יכול לפרסם הודעה בערוץ או בקבוצה בטלגרם, תמיד רק אחרי אישור ידני.
+In the finale, the agent can post a message to a Telegram channel or group, always only after manual approval.
 
-1. בטלגרם: @BotFather ← `/newbot` ← מעתיקים את הטוקן.
-2. מוסיפים את הבוט לערוץ או לקבוצה, עם הרשאה לשלוח הודעות.
-3. יוצרים את הקובץ `workspace/data/telegram.properties` (הוא לא נכנס ל-git):
+1. In Telegram: @BotFather → `/newbot` → copy the token.
+2. Add the bot to the channel or group, with permission to send messages.
+3. Create the file `workspace/data/telegram.properties` (it is not tracked by git):
    ```
-   token=<הטוקן מ-BotFather>
-   chat=@שם_הערוץ
-   channelUrl=https://t.me/שם_הערוץ
+   token=<the token from BotFather>
+   chat=@your_channel
+   channelUrl=https://t.me/your_channel
    ```
 
-ברירת המחדל היא **מצב חזרה**: שום דבר לא נשלח באמת, רק רואים את ההודעה. כדי לשלוח באמת: A ← "טלגרם: LIVE".
+The default is **rehearsal mode**: nothing is actually sent, you only see the message. To send for real: A → "Telegram: LIVE".
 
-## משתני סביבה
+## Environment variables
 
-| משתנה | ברירת מחדל | מה זה |
+| Variable | Default | What it is |
 |---|---|---|
-| `OPENAI_API_KEY` | (חובה) | המפתח ל-OpenAI |
-| `AGENT_MODEL` | `gpt-5.4-mini` | המודל של הסוכן |
-| `BASICS_MODEL` | `gpt-4.1-mini` | המודל של משחק הטוקנים (צריך logprobs) |
-| `EMBEDDING_MODEL` | `text-embedding-3-large` | ל-RAG. הגדול טוב בהרבה בעברית |
-| `REASONING_EFFORT` | `none` | כמה הסוכן "חושב". `none` מהיר על הבמה |
-| `PUBLIC_URL` | נלמד מהבקשה הראשונה דרך הטאנל | הכתובת שמופיעה ב-QR |
-| `DEMO_USER` / `DEMO_PASSWORD` | `presenter` / המפתח המודפס | ההתחברות דרך כתובת ציבורית |
+| `OPENAI_API_KEY` | (required) | Your OpenAI key |
+| `AGENT_MODEL` | `gpt-5.4-mini` | The agent's model |
+| `BASICS_MODEL` | `gpt-4.1-mini` | The model for the token game (needs logprobs) |
+| `EMBEDDING_MODEL` | `text-embedding-3-large` | For RAG. The large one is much better in Hebrew |
+| `REASONING_EFFORT` | `none` | How much the agent "thinks". `none` is fast on stage |
+| `PUBLIC_URL` | learned from the first request through the tunnel | The address shown in the QR code |
+| `DEMO_USER` / `DEMO_PASSWORD` | `presenter` / the printed key | Login through a public address |
 
-## איפה כל רעיון נמצא בקוד
+## Where each idea lives in the code
 
-הכל תחת `src/main/java/dev/ofakim/harness/`:
+Everything is under `src/main/java/dev/ofakim/harness/`:
 
-| רעיון | קובץ |
+| Idea | File |
 |---|---|
-| לולאת הסוכן: בניית ההקשר, Tools, לולאת ה-`while`, אישורים | `core/Harness.java` |
-| Tools (`@Tool`): מזג אוויר, חגים, שעה | `tools/LocalTools.java` |
-| זיכרון שיחה / זיכרון ארוך | `memory/SessionStore.java`, `memory/LongTermMemory.java` |
-| RAG: חלוקה, embedding, דמיון קוסינוס, מפת המשמעות | `rag/KnowledgeBase.java` |
-| Skills ו-`load_skill` | `skills/SkillRegistry.java`, `skills/SkillTools.java` |
-| שרת MCP (`@McpTool`) | `community/CommunityTools.java` |
-| Skills מעל MCP, צד השרת (SEP-2640) | `community/CommunitySkills.java`, `community/McpGatewayFilter.java` |
-| Skills מעל MCP, צד הלקוח, עם בדיקת sha256 | `mcp/McpSkillsClient.java` |
-| לקוח MCP ← Tools של Spring AI | `mcp/McpConnection.java` |
-| אדם בלולאה (`ask_user`, אישור) | `core/AskUserTool.java`, `core/Approvals.java` |
-| טלגרם, עם ההגנות בקוד | `community/Telegram.java` |
-| השקפים "מה זה LLM" | `web/LlmBasicsController.java` |
+| The agent loop: building the context, Tools, the `while` loop, approvals | `core/Harness.java` |
+| Tools (`@Tool`): weather, holidays, time | `tools/LocalTools.java` |
+| Session memory / long-term memory | `memory/SessionStore.java`, `memory/LongTermMemory.java` |
+| RAG: chunking, embeddings, cosine similarity, the meaning map | `rag/KnowledgeBase.java` |
+| Skills and `load_skill` | `skills/SkillRegistry.java`, `skills/SkillTools.java` |
+| MCP server (`@McpTool`) | `community/CommunityTools.java` |
+| Skills over MCP, server side (SEP-2640) | `community/CommunitySkills.java`, `community/McpGatewayFilter.java` |
+| Skills over MCP, client side, with sha256 check | `mcp/McpSkillsClient.java` |
+| MCP client → Spring AI Tools | `mcp/McpConnection.java` |
+| Human in the loop (`ask_user`, approval) | `core/AskUserTool.java`, `core/Approvals.java` |
+| Telegram, with the safeguards in code | `community/Telegram.java` |
+| The "what is an LLM" slides | `web/LlmBasicsController.java` |
 
-הקבצים של הסוכן עצמו נמצאים ב-`workspace/`: `AGENTS.md`, `memory/MEMORY.md`, `skills/` (Skills מקומיים), `community-skills/` (Skills ששרת ה-MCP מגיש), ו-`docs/` (מאגר הידע של ה-RAG). המסמכים ב-`docs/` הם נתוני דמו: שנו אותם לקהילה שלכם.
+The agent's own files live in `workspace/`: `AGENTS.md`, `memory/MEMORY.md`, `skills/` (local Skills), `community-skills/` (Skills served by the MCP server), and `docs/` (the RAG knowledge base). The documents in `docs/` are demo data: change them for your own community.
 
-כמה הערות:
-- שרת ה-MCP רץ באותה אפליקציה, על `/mcp` (stateless streamable HTTP). ה-Harness מתחבר אליו ב-HTTP אמיתי, כמו לכל שרת מרוחק. אפשר לחבר אליו גם את Claude Desktop או כל לקוח MCP אחר.
-- ה-SDK של MCP ל-Java עוד לא תומך בהרחבת ה-Skills, אז `McpGatewayFilter` מוסיף את `skills/list` ו-`skills/get` בעצמו.
-- מה שנוצר בזמן ריצה (הגשות, סיסמאות, טוקן טלגרם, cache) נשמר ב-`workspace/data/`, שלא נכנס ל-git.
+A few notes:
+- The MCP server runs in the same app, on `/mcp` (stateless streamable HTTP). The harness connects to it over real HTTP, like any remote server. You can also connect Claude Desktop or any other MCP client to it.
+- The MCP Java SDK doesn't support the Skills extension yet, so `McpGatewayFilter` adds `skills/list` and `skills/get` itself.
+- Everything created at runtime (submissions, passwords, the Telegram token, caches) is stored in `workspace/data/`, which is not tracked by git.
 
-## 🤖 פרומפט לסוכן ה-AI שלכם
+## 🤖 A prompt for your AI agent
 
-לא בא לכם להתעסק? העתיקו את זה ל-Claude Code, Codex, Cursor או כל סוכן קוד אחר:
+Don't feel like doing it yourself? Copy this into Claude Code, Codex, Cursor or any other coding agent:
 
 ```text
 I want to run a demo project on this computer: a Hebrew slide deck with a live AI agent,
@@ -146,6 +150,6 @@ Don't change any code unless I ask. If something fails, show me the error and
 suggest a fix before applying it.
 ```
 
-## קרדיטים
+## License and credits
 
-נבנה להרצאה "איך זה עובד באמת? בונים סוכן AI מאפס" במיטאפ אופקים, על ידי עודד.
+Built for the talk "How does it actually work? Building an AI agent from scratch" at the Ofakim meetup, by Oded. Licensed under [Apache 2.0](LICENSE).
